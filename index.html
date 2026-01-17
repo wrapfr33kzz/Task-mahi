@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mahi Study Planner</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(135deg,#f5f7fa,#e4edf5);
+    color:#333;
+    min-height:100vh;
+    padding:12px;
+}
+
+.container{max-width:800px;margin:auto}
+
+header{text-align:center;margin:15px 0 25px}
+h1{font-size:1.9rem;font-weight:600}
+.subtitle{font-size:.9rem;color:#666}
+
+.card{
+    background:#fff;
+    border-radius:16px;
+    padding:18px;
+    box-shadow:0 8px 20px rgba(0,0,0,.06);
+    margin-bottom:18px;
+}
+
+/* ---------------- GOALS ---------------- */
+.section-title{
+    display:flex;align-items:center;gap:10px;
+    font-size:1.2rem;margin-bottom:15px
+}
+.section-title i{color:#0984e3}
+
+.goal-item{
+    background:#f8f9fa;
+    border-radius:14px;
+    padding:14px;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    margin-bottom:12px;
+    transition:.2s
+}
+.goal-item:active{transform:scale(.98)}
+
+.goal-row{display:flex;align-items:center;gap:12px}
+
+.goal-icon{
+    width:42px;height:42px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.1rem;flex-shrink:0
+}
+
+.goal-1 .goal-icon{background:#ffeaa7;color:#e17055}
+.goal-2 .goal-icon{background:#a29bfe;color:#6c5ce7}
+.goal-3 .goal-icon{background:#81ecec;color:#00b894}
+
+.goal-title{font-size:1rem;font-weight:500}
+.goal-description{font-size:.85rem;color:#666}
+.timer{text-align:right;font-size:.9rem;color:#0984e3;font-weight:600}
+
+/* ---------------- TODO ---------------- */
+
+.todo-section{padding-bottom:80px}
+
+.input-container{
+    position:sticky;
+    bottom:10px;
+    background:#fff;
+    padding-top:10px;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    z-index:5
+}
+
+.todo-input{
+    padding:14px;
+    border-radius:12px;
+    border:2px solid #e9ecef;
+    font-size:.95rem
+}
+.todo-input:focus{outline:none;border-color:#0984e3}
+
+.add-btn{
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    background:#0984e3;
+    color:#fff;
+    font-size:.95rem;
+    cursor:pointer
+}
+.add-btn:active{transform:scale(.96)}
+
+.todo-list{list-style:none;margin-top:10px}
+
+.todo-item{
+    display:flex;align-items:center;gap:10px;
+    padding:12px;
+    border-bottom:1px solid #eee
+}
+.todo-item:active{transform:scale(.98)}
+
+.todo-checkbox{width:18px;height:18px}
+
+.todo-text{flex:1;font-size:.9rem}
+.todo-text.completed{text-decoration:line-through;color:#aaa}
+
+.delete-btn{
+    background:none;border:none;
+    color:#ff7675;font-size:1.1rem
+}
+
+/* ---------------- STATS ---------------- */
+
+.stats{
+    display:flex;justify-content:space-between;text-align:center
+}
+.stat-number{font-size:1.4rem;font-weight:700;color:#0984e3}
+.stat-label{font-size:.75rem;color:#666}
+
+/* ---------------- EMPTY ---------------- */
+
+.empty-state{text-align:center;color:#aaa;padding:20px}
+.empty-state i{font-size:2rem;margin-bottom:8px}
+
+/* ---------------- FOOTER ---------------- */
+
+footer{text-align:center;font-size:.75rem;color:#666;margin-top:20px}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+    <h1>Mahi's Study Planner</h1>
+    <p class="subtitle">Daily focus, small wins 💙</p>
+</header>
+
+<!-- GOALS -->
+<section class="card">
+<h2 class="section-title"><i class="fas fa-bullseye"></i> Today's Goals</h2>
+
+<div class="goal-item goal-1">
+<div class="goal-row">
+<div class="goal-icon"><i class="fas fa-graduation-cap"></i></div>
+<div>
+<div class="goal-title">Exam Study</div>
+<div class="goal-description">Prepare for exams</div>
+</div>
+</div>
+<div class="timer">1 hour</div>
+</div>
+
+<div class="goal-item goal-2">
+<div class="goal-row">
+<div class="goal-icon"><i class="fas fa-chart-line"></i></div>
+<div>
+<div class="goal-title">Digital Marketing</div>
+<div class="goal-description">SEO & ads practice</div>
+</div>
+</div>
+<div class="timer">1 hour</div>
+</div>
+
+<div class="goal-item goal-3">
+<div class="goal-row">
+<div class="goal-icon"><i class="fas fa-edit"></i></div>
+<div>
+<div class="goal-title">Notes Writing</div>
+<div class="goal-description">Summarize topics</div>
+</div>
+</div>
+<div class="timer">30 min</div>
+</div>
+
+</section>
+
+<!-- TODO -->
+<section class="card todo-section">
+<h2 class="section-title"><i class="fas fa-tasks"></i> Extra Tasks</h2>
+
+<ul id="todoList" class="todo-list"></ul>
+
+<div id="emptyState" class="empty-state">
+<i class="fas fa-clipboard-list"></i>
+<p>No tasks yet</p>
+</div>
+
+<div class="input-container">
+<input id="todoInput" class="todo-input" placeholder="Add new task..." />
+<button id="addBtn" class="add-btn">Add Task</button>
+</div>
+</section>
+
+<!-- STATS -->
+<section class="card stats">
+<div>
+<div id="totalTasks" class="stat-number">0</div>
+<div class="stat-label">Total</div>
+</div>
+<div>
+<div id="completedTasks" class="stat-number">0</div>
+<div class="stat-label">Done</div>
+</div>
+<div>
+<div id="pendingTasks" class="stat-number">0</div>
+<div class="stat-label">Left</div>
+</div>
+</section>
+
+<footer>
+Mahi Planner © <span id="year"></span>
+</footer>
+
+</div>
+
+<script>
+document.getElementById("year").textContent=new Date().getFullYear()
+
+const input=document.getElementById("todoInput")
+const addBtn=document.getElementById("addBtn")
+const list=document.getElementById("todoList")
+const empty=document.getElementById("emptyState")
+const totalEl=document.getElementById("totalTasks")
+const doneEl=document.getElementById("completedTasks")
+const leftEl=document.getElementById("pendingTasks")
+
+let todos=JSON.parse(localStorage.getItem("mahiTodos"))||[]
+
+function save(){localStorage.setItem("mahiTodos",JSON.stringify(todos))}
+
+function stats(){
+totalEl.textContent=todos.length
+doneEl.textContent=todos.filter(t=>t.done).length
+leftEl.textContent=todos.filter(t=>!t.done).length
+}
+
+function render(){
+list.innerHTML=""
+if(!todos.length){empty.style.display="block";return}
+empty.style.display="none"
+
+todos.forEach(t=>{
+const li=document.createElement("li")
+li.className="todo-item"
+li.innerHTML=`
+<input type="checkbox" ${t.done?"checked":""} class="todo-checkbox">
+<span class="todo-text ${t.done?"completed":""}">${t.text}</span>
+<button class="delete-btn"><i class="fas fa-trash"></i></button>
+`
+li.querySelector("input").onchange=()=>{t.done=!t.done;save();render();stats()}
+li.querySelector("button").onclick=()=>{todos=todos.filter(x=>x.id!==t.id);save();render();stats()}
+list.appendChild(li)
+})
+}
+
+function add(){
+if(!input.value.trim())return
+todos.unshift({id:Date.now(),text:input.value,done:false})
+input.value=""
+save();render();stats()
+}
+
+addBtn.onclick=add
+input.addEventListener("keypress",e=>{if(e.key==="Enter")add()})
+
+render();stats()
+</script>
+
+</body>
+  </html>
